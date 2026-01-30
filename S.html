@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Beni Affet 💔</title>
+<style>
+body {margin:0;height:100vh;font-family:Arial,sans-serif;background:#fff;overflow:hidden;}
+#container{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+#mainBtn{background:red;color:white;font-size:28px;padding:25px 40px;border:none;border-radius:15px;margin-bottom:30px;}
+#yesBtn,#noBtn{background:green;color:white;font-size:16px;padding:10px 20px;border:none;border-radius:10px;cursor:pointer;margin:5px;position:relative;transition: transform 0.3s;}
+#letter{display:none;font-size:26px;padding:40px;line-height:1.6;text-align:center;position:relative;z-index:10;}
+.heart{position:absolute;font-size:24px;color:red;animation:float 2s linear infinite;pointer-events:none;}
+@keyframes float {
+  0% {transform: translateY(0) scale(1);}
+  50% {transform: translateY(-100px) scale(1.5);}
+  100% {transform: translateY(-200px) scale(1);}
+}
+</style>
+</head>
+<body>
+<div id="container">
+<button id="mainBtn">Beni affet nolur</button><br>
+<button id="yesBtn" onclick="yesClicked()">Evet</button>
+<button id="noBtn" onclick="noClicked()" onmouseover="runAway()">Hayır</button>
+</div>
+<div id="letter">
+💌<br><br>
+Bebeğim seni bu hayattaki her şeyden çok seviyorum<br>
+ve çok aşığım sana her şeyden çok değer veriyorum<br>
+sen benim her şeyimsin hayatımın anlamı ❤️
+</div>
+
+<script>
+let scale=1;
+let hayirCount=0;
+
+function noClicked(){
+  // Evet butonunu büyüt
+  hayirCount++;
+  scale += 0.3;
+  const yes = document.getElementById("yesBtn");
+  yes.style.transform = `scale(${scale})`;
+  
+  // Eğer 5 kere tıklandıysa (isteğe göre ayarla), Evet tüm ekran
+  if(scale >= 3.5){ 
+    yesFullScreen();
+  }
+}
+
+function runAway(){
+  const noBtn=document.getElementById("noBtn");
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-50);
+  noBtn.style.position="absolute";
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+function yesFullScreen(){
+  const yes = document.getElementById("yesBtn");
+  yes.style.position="fixed";
+  yes.style.left="50%";
+  yes.style.top="50%";
+  yes.style.transform="translate(-50%,-50%) scale(5)";
+  yes.style.zIndex="9";
+}
+
+function yesClicked(){
+  document.body.innerHTML="";
+  document.body.style.display="flex";
+  document.body.style.justifyContent="center";
+  document.body.style.alignItems="center";
+  document.body.style.background="#fff";
+  const letter = document.createElement("div");
+  letter.id="letter";
+  letter.innerHTML=`💌<br><br>Bebeğim seni bu hayattaki her şeyden çok seviyorum<br>
+  ve çok aşığım sana her şeyden çok değer veriyorum<br>
+  sen benim her şeyimsin hayatımın anlamı ❤️`;
+  letter.style.fontSize="26px";
+  letter.style.padding="40px";
+  letter.style.textAlign="center";
+  document.body.appendChild(letter);
+  createHearts(); // kalp animasyonunu başlat
+}
+
+// Kalpler
+function createHearts(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.style.left = Math.random()*window.innerWidth + "px";
+    heart.style.fontSize = (10+Math.random()*20)+"px";
+    heart.innerHTML="❤️";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }, 300);
+}
+</script>
+</body>
+</html>
